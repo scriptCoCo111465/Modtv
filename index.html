@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>모드TV - 모바일게임 버그판 모음</title>
+<meta name="description" content="모바일게임 버그판, 국산게임 버그판, 버그판apk, 스마트폰게임버그판, 최신게임버그판을 공유합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   CLOUDFLARE CHALLENGE OVERLAY
+═══════════════════════════════════════ */
+#cf-overlay {
+  position: fixed; inset: 0;
+  background: #f6f6ef;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-family: 'Arial', sans-serif;
+}
+.cf-box {
+  background: white;
+  border: 1px solid #d3d3d3;
+  border-radius: 6px;
+  padding: 36px 44px;
+  text-align: center;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  max-width: 480px;
+  width: 90%;
+}
+.cf-logo { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 24px; }
+.cf-logo-icon {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, #f38020, #f9a41a);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; color: white; font-size: 18px;
+}
+.cf-logo-text { font-size: 20px; font-weight: 700; color: #333; }
+.cf-title { font-size: 22px; font-weight: 700; color: #1a1a1a; margin-bottom: 8px; }
+.cf-sub { font-size: 14px; color: #666; margin-bottom: 28px; line-height: 1.5; }
+.cf-check-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.cf-check-wrap:hover { border-color: #aaa; }
+.cf-check-left { display: flex; align-items: center; gap: 12px; }
+.cf-checkbox {
+  width: 24px; height: 24px;
+  border: 2px solid #ccc;
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s;
+  background: white;
+  flex-shrink: 0;
+}
+.cf-checkbox.checking {
+  border-color: #f38020;
+  animation: cfSpin 0.6s linear infinite;
+}
+.cf-checkbox.done {
+  background: #00a550;
+  border-color: #00a550;
+  animation: none;
+}
+.cf-checkbox.done::after { content: '✓'; color: white; font-size: 14px; font-weight: 700; }
+@keyframes cfSpin {
+  0% { transform: rotate(0deg); border-top-color: #f38020; border-right-color: #ddd; border-bottom-color: #ddd; border-left-color: #ddd; }
+  100% { transform: rotate(360deg); }
+}
+.cf-label { font-size: 15px; color: #333; font-weight: 500; }
+.cf-right { font-size: 11px; color: #999; text-align: right; line-height: 1.4; }
+.cf-right .cf-brand { font-size: 13px; color: #f38020; font-weight: 700; display: block; }
+.cf-progress {
+  height: 4px; background: #eee; border-radius: 2px; overflow: hidden; margin-bottom: 14px; display: none;
+}
+.cf-progress-bar { height: 100%; background: linear-gradient(90deg, #f38020, #f9a41a); width: 0; transition: width 0.05s linear; }
+.cf-status { font-size: 13px; color: #888; display: none; }
+.cf-footer { font-size: 11px; color: #aaa; margin-top: 16px; }
+.cf-footer a { color: #f38020; text-decoration: none; }
+
+/* ═══════════════════════════════════════
+   MAIN SITE
+═══════════════════════════════════════ */
+:root {
+  --primary: #e8420a;
+  --primary-dark: #c23508;
+  --primary-light: #ff6b3d;
+  --bg: #1a1a2e;
+  --bg2: #16213e;
+  --bg3: #0f3460;
+  --surface: #1e1e30;
+  --surface2: #252540;
+  --border: #2e2e4a;
+  --text: #e8e8f0;
+  --text2: #a0a0c0;
+  --text3: #7070a0;
+  --green: #4caf50;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Noto Sans KR', sans-serif; background: var(--bg); color: var(--text); font-size: 13px; line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--primary-light); }
+
+/* TOPBAR */
+#topbar { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 4px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text3); }
+#topbar .left, #topbar .right { display: flex; gap: 10px; align-items: center; }
+#topbar a { color: var(--text3); }
+#topbar a:hover { color: var(--primary-light); }
+.date-badge { color: var(--primary-light); font-weight: 700; }
+.connect-badge { background: var(--bg3); padding: 2px 8px; border-radius: 10px; color: var(--text2); }
+.connect-badge span { color: var(--primary-light); font-weight: 700; }
+
+/* HEADER */
+#header { background: linear-gradient(135deg, var(--bg2), #0d1b3e); border-bottom: 2px solid var(--primary); padding: 0 20px; display: flex; align-items: center; justify-content: space-between; height: 68px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 20px rgba(232,66,10,0.2); }
+#logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.logo-icon { width: 44px; height: 44px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; color: white; box-shadow: 0 2px 10px rgba(232,66,10,0.4); }
+.logo-text { font-size: 22px; font-weight: 900; color: white; }
+.logo-text span { color: var(--primary-light); }
+.logo-sub { font-size: 10px; color: var(--text3); margin-top: -4px; display: block; }
+.header-search { display: flex; align-items: center; gap: 8px; }
+.header-search input { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 7px 12px; color: var(--text); font-size: 12px; width: 200px; font-family: inherit; }
+.header-search input:focus { outline: none; border-color: var(--primary); }
+.header-search input::placeholder { color: var(--text3); }
+.btn-search { background: var(--primary); color: white; border: none; border-radius: 6px; padding: 7px 14px; cursor: pointer; font-size: 12px; font-family: inherit; }
+.btn-search:hover { background: var(--primary-dark); }
+.header-user { display: flex; gap: 8px; align-items: center; }
+.btn-login, .btn-join { border-radius: 5px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; font-weight: 500; border: none; transition: all 0.2s; }
+.btn-login { background: transparent; border: 1px solid var(--border); color: var(--text2); }
+.btn-login:hover { border-color: var(--primary); color: var(--primary-light); }
+.btn-join { background: var(--primary); color: white; }
+.btn-join:hover { background: var(--primary-dark); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+.hamburger span { width: 22px; height: 2px; background: var(--text); border-radius: 2px; }
+
+/* GNB */
+#gnb { background: var(--bg2); border-bottom: 1px solid var(--border); position: sticky; top: 68px; z-index: 999; }
+.gnb-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: stretch; padding: 0 20px; }
+.gnb-item { position: relative; display: flex; align-items: center; }
+.gnb-item > a { display: flex; align-items: center; gap: 4px; padding: 12px 14px; color: var(--text2); font-size: 13px; font-weight: 500; transition: color 0.2s; white-space: nowrap; }
+.gnb-item > a:hover, .gnb-item > a.active { color: var(--primary-light); }
+.gnb-item > a.active { border-bottom: 2px solid var(--primary); }
+.gnb-arrow { font-size: 9px; }
+.gnb-dropdown { display: none; position: absolute; top: 100%; left: 0; background: var(--surface); border: 1px solid var(--border); border-top: 2px solid var(--primary); border-radius: 0 0 8px 8px; min-width: 130px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); z-index: 1000; }
+.gnb-item:hover .gnb-dropdown { display: block; }
+.gnb-dropdown a { display: block; padding: 8px 14px; color: var(--text2); font-size: 12px; border-bottom: 1px solid var(--border); transition: all 0.15s; }
+.gnb-dropdown a:last-child { border-bottom: none; border-radius: 0 0 8px 8px; }
+.gnb-dropdown a:hover { background: var(--surface2); color: var(--primary-light); padding-left: 18px; }
+.gnb-home { color: var(--primary-light) !important; font-weight: 700 !important; }
+
+/* LAYOUT */
+#layout { max-width: 1200px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: 1fr 220px; gap: 16px; }
+#main { min-width: 0; }
+
+/* NOTICE STRIP */
+.notice-strip { background: linear-gradient(90deg, var(--bg3), var(--surface)); border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 14px; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; font-size: 12px; }
+.notice-strip .label { background: var(--primary); color: white; padding: 2px 7px; border-radius: 3px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+
+/* CAT TABS */
+.cat-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 16px; }
+.cat-tab { padding: 5px 11px; border-radius: 15px; font-size: 11px; font-weight: 500; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text2); transition: all 0.2s; }
+.cat-tab:hover, .cat-tab.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+/* SECTION HEADER */
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.section-title { font-size: 14px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 6px; }
+.section-title::before { content: ''; display: inline-block; width: 3px; height: 16px; background: var(--primary); border-radius: 2px; }
+.section-more { font-size: 11px; color: var(--primary-light); font-weight: 500; }
+
+/* POST TABLE (board list style) */
+.board-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 12px; }
+.board-table thead th { background: var(--surface2); color: var(--text2); padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); font-weight: 600; font-size: 11px; }
+.board-table thead th:first-child { width: 44px; text-align: center; }
+.board-table thead th.col-thumb { width: 56px; }
+.board-table thead th.col-views, .board-table thead th.col-date { width: 70px; text-align: center; }
+.board-table tbody tr { border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.15s; }
+.board-table tbody tr:hover { background: var(--surface); }
+.board-table tbody tr.notice-row { background: rgba(232,66,10,0.05); }
+.board-table td { padding: 8px 10px; vertical-align: middle; }
+.board-table td.col-num { text-align: center; color: var(--text3); font-size: 11px; }
+.board-table td.col-num .badge { font-size: 10px; padding: 1px 5px; border-radius: 3px; font-weight: 700; }
+.badge-new { background: var(--primary); color: white; }
+.badge-notice { background: #9c27b0; color: white; }
+.board-table td.col-thumb { padding: 6px 8px; }
+.thumb-img { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; background: var(--bg3); display: flex; align-items: center; justify-content: center; font-size: 20px; overflow: hidden; }
+.thumb-img img { width: 100%; height: 100%; object-fit: cover; }
+.post-title-cell { }
+.post-title-link { font-size: 12px; color: var(--text); font-weight: 500; line-height: 1.4; display: block; }
+.post-title-link:hover { color: var(--primary-light); }
+.post-title-link .comment-count { color: var(--primary-light); font-size: 11px; margin-left: 4px; }
+.board-table td.col-date, .board-table td.col-views { text-align: center; color: var(--text3); font-size: 11px; white-space: nowrap; }
+.board-table td.col-views { color: var(--text2); font-weight: 500; }
+.board-table td.col-views.high { color: var(--primary-light); }
+
+/* PAGINATION */
+.pagination { display: flex; justify-content: center; gap: 4px; margin: 16px 0 24px; }
+.page-btn { width: 30px; height: 30px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface); color: var(--text2); font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-family: inherit; transition: all 0.2s; }
+.page-btn:hover, .page-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+.page-btn.arrow { font-size: 14px; }
+
+/* TOP RECOMMENDED */
+.post-list { margin-bottom: 20px; }
+.post-list-item { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-bottom: 1px solid var(--border); transition: background 0.15s; cursor: pointer; border-radius: 4px; }
+.post-list-item:hover { background: var(--surface); }
+.post-list-rank { width: 22px; height: 22px; border-radius: 50%; background: var(--bg3); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; color: var(--text2); }
+.post-list-rank.r1 { background: var(--primary); color: white; }
+.post-list-rank.r2 { background: var(--text3); color: white; }
+.post-list-rank.r3 { background: #8b6914; color: white; }
+.post-list-title { flex: 1; font-size: 12px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.post-list-info { display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--text3); flex-shrink: 0; }
+.post-list-like { color: var(--primary-light); font-weight: 700; }
+
+/* MINI LIST */
+.mini-list { margin-bottom: 20px; }
+.mini-list-item { display: flex; align-items: center; gap: 8px; padding: 7px 6px; border-bottom: 1px solid var(--border); cursor: pointer; border-radius: 3px; }
+.mini-list-item:hover { background: var(--surface); }
+.mini-date { font-size: 10px; color: var(--text3); flex-shrink: 0; width: 36px; }
+.mini-title { flex: 1; font-size: 12px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini-like { font-size: 10px; color: var(--primary-light); font-weight: 700; flex-shrink: 0; }
+.new-dot { width: 5px; height: 5px; background: var(--primary); border-radius: 50%; flex-shrink: 0; }
+
+/* SIDEBAR */
+.sb-box { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; overflow: hidden; }
+.sb-title { background: var(--bg3); padding: 9px 14px; font-size: 12px; font-weight: 700; border-bottom: 1px solid var(--border); color: var(--text); display: flex; align-items: center; justify-content: space-between; }
+.sb-more { font-size: 10px; color: var(--primary-light); font-weight: 400; }
+.login-box { padding: 14px; }
+.login-form { display: flex; flex-direction: column; gap: 6px; }
+.login-box input[type=text], .login-box input[type=password] { background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 7px 10px; color: var(--text); font-size: 12px; font-family: inherit; width: 100%; }
+.login-box input:focus { outline: none; border-color: var(--primary); }
+.login-box input::placeholder { color: var(--text3); }
+.login-auto { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text3); margin-top: 2px; cursor: pointer; }
+.login-auto input { accent-color: var(--primary); }
+.btn-do-login { background: var(--primary); color: white; border: none; border-radius: 5px; padding: 8px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; width: 100%; margin-top: 4px; }
+.btn-do-login:hover { background: var(--primary-dark); }
+.login-links { display: flex; justify-content: center; gap: 10px; margin-top: 8px; font-size: 11px; color: var(--text3); }
+.login-links a { color: var(--text3); }
+.login-links a:hover { color: var(--primary-light); }
+.stats-list { padding: 10px 14px; }
+.stats-item { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+.stats-item:last-child { border-bottom: none; }
+.stats-label { color: var(--text2); }
+.stats-val { font-weight: 700; color: var(--text); }
+.stats-val .online { color: var(--green); }
+.stats-val .total { color: var(--primary-light); }
+.sb-list-item { display: flex; align-items: center; gap: 7px; padding: 8px 12px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.15s; }
+.sb-list-item:last-child { border-bottom: none; }
+.sb-list-item:hover { background: var(--surface2); }
+.sb-date { font-size: 10px; color: var(--text3); flex-shrink: 0; width: 32px; }
+.sb-item-title { flex: 1; font-size: 11px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb-like { font-size: 10px; color: var(--primary-light); font-weight: 700; flex-shrink: 0; }
+.sb-comment-item { padding: 8px 12px; border-bottom: 1px solid var(--border); cursor: pointer; }
+.sb-comment-item:last-child { border-bottom: none; }
+.sb-comment-item:hover { background: var(--surface2); }
+.sb-c-nick { font-size: 11px; font-weight: 600; color: var(--primary-light); margin-bottom: 2px; }
+.sb-c-text { font-size: 11px; color: var(--text2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb-c-date { font-size: 10px; color: var(--text3); margin-top: 2px; }
+.sb-search { padding: 12px 14px; }
+.sb-search-row { display: flex; gap: 5px; margin-bottom: 7px; }
+.sb-search-row input { flex: 1; background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 6px 10px; color: var(--text); font-size: 12px; font-family: inherit; }
+.sb-search-row input:focus { outline: none; border-color: var(--primary); }
+.sb-search-row button { background: var(--primary); color: white; border: none; border-radius: 5px; padding: 6px 10px; cursor: pointer; font-size: 11px; font-family: inherit; }
+.sb-search-opts, .sb-search-cond { display: flex; gap: 6px; font-size: 11px; color: var(--text3); margin-bottom: 4px; }
+.sb-search-opts label, .sb-search-cond label { display: flex; align-items: center; gap: 3px; cursor: pointer; }
+.sb-search-opts input, .sb-search-cond input { accent-color: var(--primary); }
+.service-list { padding: 4px 0; }
+.service-list a { display: flex; align-items: center; gap: 8px; padding: 8px 14px; font-size: 12px; color: var(--text2); border-bottom: 1px solid var(--border); transition: all 0.15s; }
+.service-list a:last-child { border-bottom: none; }
+.service-list a:hover { background: var(--surface2); color: var(--primary-light); }
+.service-list a::before { content: '›'; color: var(--primary); font-size: 14px; }
+
+/* MODAL */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 2000; align-items: center; justify-content: center; }
+.modal-overlay.active { display: flex; }
+.modal { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--primary); border-radius: 10px; width: 400px; max-width: 92vw; padding: 28px; position: relative; max-height: 90vh; overflow-y: auto; }
+.modal-close { position: absolute; top: 12px; right: 14px; background: none; border: none; color: var(--text3); font-size: 18px; cursor: pointer; }
+.modal-close:hover { color: var(--text); }
+.modal h2 { font-size: 16px; font-weight: 700; margin-bottom: 20px; }
+.modal label { font-size: 12px; color: var(--text2); margin-bottom: 4px; display: block; }
+.modal input[type=text], .modal input[type=password], .modal input[type=email] { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 9px 12px; color: var(--text); font-size: 13px; font-family: inherit; margin-bottom: 12px; }
+.modal input:focus { outline: none; border-color: var(--primary); }
+.modal-btn { width: 100%; background: var(--primary); color: white; border: none; border-radius: 6px; padding: 11px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; margin-top: 4px; }
+.modal-btn:hover { background: var(--primary-dark); }
+.modal-links { display: flex; justify-content: center; gap: 12px; margin-top: 14px; font-size: 12px; }
+.modal-links a { color: var(--text3); }
+.modal-links a:hover { color: var(--primary-light); }
+
+/* POST DETAIL MODAL */
+.post-modal { width: 760px; }
+.post-modal-title { font-size: 16px; font-weight: 700; margin-bottom: 10px; line-height: 1.5; }
+.post-modal-meta { display: flex; gap: 14px; font-size: 11px; color: var(--text3); padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px; flex-wrap: wrap; }
+.post-modal-body { font-size: 13px; color: var(--text2); line-height: 1.8; }
+.mod-feat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; margin: 14px 0; }
+.mod-feat-box h4 { font-size: 12px; color: var(--primary-light); margin-bottom: 8px; font-weight: 700; }
+.mod-feat-box ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.mod-feat-box ul li { background: var(--surface2); border: 1px solid var(--border); padding: 3px 9px; border-radius: 12px; font-size: 11px; color: var(--text2); }
+.mod-feat-box ul li::before { content: '✓ '; color: var(--green); }
+.dl-section { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+.dl-section h4 { font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+.dl-warning { background: rgba(232,66,10,0.1); border: 1px solid rgba(232,66,10,0.3); border-radius: 6px; padding: 10px 14px; font-size: 12px; color: var(--text2); margin-bottom: 12px; line-height: 1.6; }
+.dl-warning strong { color: var(--primary-light); }
+.download-btn { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; border: none; border-radius: 8px; padding: 12px 24px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; transition: all 0.2s; box-shadow: 0 3px 10px rgba(232,66,10,0.3); margin-right: 8px; margin-bottom: 8px; }
+.download-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 15px rgba(232,66,10,0.4); }
+.download-btn.alt { background: linear-gradient(135deg, #2196F3, #1565C0); box-shadow: 0 3px 10px rgba(33,150,243,0.3); }
+.download-btn.alt:hover { box-shadow: 0 5px 15px rgba(33,150,243,0.4); }
+
+/* DOWNLOAD PROGRESS in modal */
+.dl-progress-wrap { display: none; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; margin-top: 10px; }
+.dl-progress-wrap.show { display: block; }
+.dl-progress-title { font-size: 12px; color: var(--text2); margin-bottom: 8px; }
+.dl-progress-bar-outer { height: 8px; background: var(--surface2); border-radius: 4px; overflow: hidden; margin-bottom: 6px; }
+.dl-progress-bar-inner { height: 100%; background: linear-gradient(90deg, var(--primary), var(--primary-light)); width: 0; transition: width 0.1s linear; border-radius: 4px; }
+.dl-progress-info { display: flex; justify-content: space-between; font-size: 11px; color: var(--text3); }
+
+/* COMMENTS */
+.comment-section { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border); }
+.comment-section h3 { font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+.comment-item { background: var(--bg); border-radius: 6px; padding: 10px 12px; margin-bottom: 7px; }
+.comment-nick { font-size: 12px; font-weight: 600; color: var(--primary-light); margin-bottom: 4px; }
+.comment-text { font-size: 12px; color: var(--text2); }
+.comment-date { font-size: 10px; color: var(--text3); margin-top: 4px; }
+.comment-input-area { margin-top: 12px; display: flex; gap: 7px; }
+.comment-input-area textarea { flex: 1; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; color: var(--text); font-size: 12px; font-family: inherit; resize: none; height: 60px; }
+.comment-input-area textarea:focus { outline: none; border-color: var(--primary); }
+.comment-input-area button { background: var(--primary); color: white; border: none; border-radius: 6px; padding: 0 14px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
+
+/* FOOTER */
+#footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 24px 16px; margin-top: 20px; }
+.footer-inner { max-width: 1200px; margin: 0 auto; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; font-size: 12px; }
+.footer-links a { color: var(--text3); }
+.footer-links a:hover { color: var(--primary-light); }
+.footer-links a.bold { font-weight: 700; color: var(--text2); }
+.footer-bottom { font-size: 11px; color: var(--text3); line-height: 1.8; }
+.footer-bottom strong { color: var(--text2); }
+
+/* SCROLL TOP */
+#scrolltop { position: fixed; bottom: 24px; right: 24px; width: 38px; height: 38px; background: var(--primary); color: white; border: none; border-radius: 50%; cursor: pointer; font-size: 16px; display: none; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(232,66,10,0.4); z-index: 500; transition: all 0.2s; }
+#scrolltop:hover { background: var(--primary-dark); transform: translateY(-2px); }
+#scrolltop.visible { display: flex; }
+
+/* TOAST */
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--primary); color: var(--text); padding: 12px 20px; border-radius: 8px; font-size: 13px; z-index: 9999; transition: transform 0.3s; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* MOBILE NAV */
+.mobile-nav { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg2); z-index: 3000; overflow-y: auto; padding: 20px; }
+.mobile-nav.open { display: block; }
+.mobile-nav-close { position: absolute; top: 16px; right: 16px; background: none; border: none; color: var(--text); font-size: 24px; cursor: pointer; }
+.mobile-nav h2 { font-size: 18px; font-weight: 900; margin-bottom: 24px; margin-top: 10px; }
+.mobile-nav h2 span { color: var(--primary-light); }
+.mobile-nav-section { margin-bottom: 20px; }
+.mobile-nav-section h3 { font-size: 11px; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.mobile-nav-section a { display: block; padding: 10px 0; font-size: 14px; color: var(--text); border-bottom: 1px solid var(--border); }
+.mobile-nav-section a:hover { color: var(--primary-light); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  #layout { grid-template-columns: 1fr; }
+  #sidebar { display: none; }
+  .hamburger { display: flex; }
+  .header-search { display: none; }
+  #gnb { display: none; }
+  .board-table thead th.col-thumb, .board-table td.col-thumb { display: none; }
+  .board-table thead th.col-views, .board-table td.col-views { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     CLOUDFLARE-STYLE CHALLENGE
+══════════════════════════════════ -->
+<div id="cf-overlay">
+  <div class="cf-box">
+    <div class="cf-logo">
+      <div class="cf-logo-icon">M</div>
+      <div class="cf-logo-text">모드TV</div>
+    </div>
+    <div class="cf-title">보안 확인</div>
+    <div class="cf-sub">모드TV에 접속하기 전에 잠시 확인이 필요합니다.<br>자동화된 봇 접근을 차단하고 있습니다.</div>
+    <div class="cf-check-wrap" id="cfCheckWrap" onclick="startCfCheck()">
+      <div class="cf-check-left">
+        <div class="cf-checkbox" id="cfCheckbox"></div>
+        <span class="cf-label" id="cfLabel">나는 사람입니다</span>
+      </div>
+      <div class="cf-right">
+        <span class="cf-brand">ModTV</span>
+        보안 검사
+      </div>
+    </div>
+    <div class="cf-progress" id="cfProgress">
+      <div class="cf-progress-bar" id="cfProgressBar"></div>
+    </div>
+    <div class="cf-status" id="cfStatus">🔍 브라우저 환경 분석 중...</div>
+    <div class="cf-footer">사이트 보호: <a href="#">ModTV Security</a> &nbsp;|&nbsp; 개인정보는 수집되지 않습니다.</div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- TOP BAR -->
+<div id="topbar">
+  <div class="left">
+    <a href="#" onclick="copyBookmark(event)">즐겨찾기</a>
+    <a href="#">RSS 구독</a>
+    <span class="date-badge" id="topdate"></span>
+  </div>
+  <div class="right">
+    <a href="#" onclick="openModal('loginModal')">로그인</a>
+    <a href="#" onclick="openModal('joinModal')">회원가입</a>
+    <a href="#">정보찾기</a>
+    <span class="connect-badge">접속 <span id="connectCount">344</span></span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div id="header">
+  <div id="logo" onclick="filterCat('전체');setPage(1)">
+    <div class="logo-icon">M</div>
+    <div>
+      <div class="logo-text">모드<span>TV</span></div>
+      <span class="logo-sub">모바일게임 버그판 모음</span>
+    </div>
+  </div>
+  <div class="header-search">
+    <input type="text" id="headerSearch" placeholder="버그판 검색..." onkeydown="if(event.key==='Enter')doSearch()">
+    <button class="btn-search" onclick="doSearch()">검색</button>
+  </div>
+  <div class="header-user">
+    <button class="btn-login" onclick="openModal('loginModal')">로그인</button>
+    <button class="btn-join" onclick="openModal('joinModal')">회원가입</button>
+    <button class="hamburger" onclick="openMobileNav()"><span></span><span></span><span></span></button>
+  </div>
+</div>
+
+<!-- GNB -->
+<nav id="gnb">
+  <div class="gnb-inner">
+    <div class="gnb-item"><a href="#" class="gnb-home" onclick="filterCat('전체');setPage(1)">모드TV</a></div>
+    <div class="gnb-item">
+      <a href="#" class="active">버그판 모음 <span class="gnb-arrow">▼</span></a>
+      <div class="gnb-dropdown">
+        <a href="#" onclick="filterCat('추천')">추천</a>
+        <a href="#" onclick="filterCat('냥코')">냥코</a>
+        <a href="#" onclick="filterCat('희귀')">희귀</a>
+        <a href="#" onclick="filterCat('프섭')">프섭</a>
+        <a href="#" onclick="filterCat('로블록스')">로블록스</a>
+        <a href="#" onclick="filterCat('액션')">액션</a>
+        <a href="#" onclick="filterCat('RPG')">RPG</a>
+        <a href="#" onclick="filterCat('카이로')">카이로</a>
+        <a href="#" onclick="filterCat('디펜스')">디펜스</a>
+        <a href="#" onclick="filterCat('타이쿤')">타이쿤</a>
+        <a href="#" onclick="filterCat('FPS')">FPS</a>
+        <a href="#" onclick="filterCat('아케이드')">아케이드</a>
+        <a href="#" onclick="filterCat('유료')">유료</a>
+        <a href="#" onclick="filterCat('루팅전용')">루팅전용</a>
+        <a href="#" onclick="filterCat('버그툴')">버그 툴</a>
+        <a href="#" onclick="filterCat('기타')">기타</a>
+      </div>
+    </div>
+    <div class="gnb-item"><a href="#" onclick="showSect('포켓몬고GPS')">포켓몬고GPS</a></div>
+    <div class="gnb-item">
+      <a href="#">기타 <span class="gnb-arrow">▼</span></a>
+      <div class="gnb-dropdown"><a href="#">쿠폰</a><a href="#">PC</a></div>
+    </div>
+    <div class="gnb-item"><a href="#" onclick="showSect('아이폰 버그판')">아이폰 버그판</a></div>
+    <div class="gnb-item"><a href="#" onclick="showSect('게임요청&질문')">게임요청&amp;질문</a></div>
+    <div class="gnb-item">
+      <a href="#">공지&amp;이벤트 <span class="gnb-arrow">▼</span></a>
+      <div class="gnb-dropdown"><a href="#">공지</a><a href="#">이벤트</a></div>
+    </div>
+    <div class="gnb-item"><a href="#" onclick="showSect('출석체크')">출석체크</a></div>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="closeMobileNav()">✕</button>
+  <h2>모드<span>TV</span></h2>
+  <div class="mobile-nav-section">
+    <h3>메인 메뉴</h3>
+    <a href="#" onclick="filterCat('전체');closeMobileNav()">홈 (전체 버그판)</a>
+    <a href="#" onclick="showSect('포켓몬고GPS');closeMobileNav()">포켓몬고GPS</a>
+    <a href="#" onclick="showSect('아이폰 버그판');closeMobileNav()">아이폰 버그판</a>
+    <a href="#" onclick="showSect('게임요청&질문');closeMobileNav()">게임요청&질문</a>
+    <a href="#" onclick="showSect('출석체크');closeMobileNav()">출석체크</a>
+  </div>
+  <div class="mobile-nav-section">
+    <h3>버그판 카테고리</h3>
+    <a href="#" onclick="filterCat('냥코');closeMobileNav()">냥코</a>
+    <a href="#" onclick="filterCat('추천');closeMobileNav()">추천</a>
+    <a href="#" onclick="filterCat('희귀');closeMobileNav()">희귀</a>
+    <a href="#" onclick="filterCat('프섭');closeMobileNav()">프섭</a>
+    <a href="#" onclick="filterCat('로블록스');closeMobileNav()">로블록스</a>
+    <a href="#" onclick="filterCat('액션');closeMobileNav()">액션</a>
+    <a href="#" onclick="filterCat('RPG');closeMobileNav()">RPG</a>
+    <a href="#" onclick="filterCat('카이로');closeMobileNav()">카이로</a>
+    <a href="#" onclick="filterCat('디펜스');closeMobileNav()">디펜스</a>
+    <a href="#" onclick="filterCat('타이쿤');closeMobileNav()">타이쿤</a>
+    <a href="#" onclick="filterCat('FPS');closeMobileNav()">FPS</a>
+    <a href="#" onclick="filterCat('아케이드');closeMobileNav()">아케이드</a>
+    <a href="#" onclick="filterCat('유료');closeMobileNav()">유료</a>
+    <a href="#" onclick="filterCat('루팅전용');closeMobileNav()">루팅전용</a>
+    <a href="#" onclick="filterCat('버그툴');closeMobileNav()">버그 툴</a>
+    <a href="#" onclick="filterCat('기타');closeMobileNav()">기타</a>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div id="layout">
+<main id="main">
+
+  <!-- NOTICE STRIP -->
+  <div class="notice-strip">
+    <span class="label">공지</span>
+    <marquee behavior="scroll" direction="left" scrollamount="3">
+      접속이 안될 경우 VPN을 사용해주세요 &nbsp;|&nbsp; 뽑기이벤트 디스코드로 지원하는 방법 안내 &nbsp;|&nbsp; 블로그 작성하고 용돈 벌어가자! (문상 100% 지급) &nbsp;|&nbsp; 냥코대전쟁 v15.3.0 버그판 업로드 완료 &nbsp;|&nbsp; APK 다운로드시 안전 확인 후 설치하세요
+    </marquee>
+  </div>
+
+  <!-- CATEGORY TABS -->
+  <div class="cat-tabs" id="catTabs"></div>
+
+  <!-- BOARD SECTION TITLE -->
+  <div class="section-header">
+    <div class="section-title" id="boardSectionTitle">버그판 모음 전체</div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <select id="sortSelect" onchange="doSort()" style="background:var(--surface);border:1px solid var(--border);color:var(--text2);padding:4px 8px;border-radius:4px;font-size:11px;font-family:inherit;">
+        <option value="date">날짜순</option>
+        <option value="views">조회순</option>
+        <option value="likes">추천순</option>
+      </select>
+      <span id="boardCount" style="font-size:11px;color:var(--text3);"></span>
+    </div>
+  </div>
+
+  <!-- BOARD TABLE -->
+  <table class="board-table" id="boardTable">
+    <thead>
+      <tr>
+        <th>번호</th>
+        <th class="col-thumb">포토</th>
+        <th>제목</th>
+        <th>글쓴이</th>
+        <th class="col-date">날짜</th>
+        <th class="col-views">조회</th>
+      </tr>
+    </thead>
+    <tbody id="boardBody"></tbody>
+  </table>
+
+  <!-- PAGINATION -->
+  <div class="pagination" id="pagination"></div>
+
+  <!-- RECOMMENDED + REQUESTS -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px;">
+    <div>
+      <div class="section-header">
+        <div class="section-title">추천순 TOP</div>
+        <a class="section-more" href="#">+ 더보기</a>
+      </div>
+      <div class="post-list" id="topList"></div>
+    </div>
+    <div>
+      <div class="section-header">
+        <div class="section-title">업데이트 요청</div>
+        <a class="section-more" href="#">+ 더보기</a>
+      </div>
+      <div class="mini-list" id="requestList"></div>
+    </div>
+  </div>
+
+</main>
+
+<aside id="sidebar">
+  <div class="sb-box">
+    <div class="sb-title">검색</div>
+    <div class="sb-search">
+      <div class="sb-search-row">
+        <input type="text" id="sbSearch" placeholder="검색어 입력" onkeydown="if(event.key==='Enter')doSideSearch()">
+        <button onclick="doSideSearch()">검색</button>
+      </div>
+      <div class="sb-search-opts">
+        <label><input type="radio" name="stype" value="게시물" checked> 게시물</label>
+        <label><input type="radio" name="stype" value="태그"> 태그</label>
+      </div>
+      <div class="sb-search-cond">
+        <label><input type="radio" name="scond" value="또는" checked> 또는</label>
+        <label><input type="radio" name="scond" value="그리고"> 그리고</label>
+      </div>
+    </div>
+  </div>
+  <div class="sb-box">
+    <div class="sb-title">Login</div>
+    <div class="login-box">
+      <div class="login-form">
+        <input type="text" placeholder="아이디" id="sbId">
+        <input type="password" placeholder="비밀번호" id="sbPw">
+        <label class="login-auto"><input type="checkbox"> 자동로그인</label>
+        <button class="btn-do-login" onclick="doLogin()">Login</button>
+      </div>
+      <div class="login-links">
+        <a href="#" onclick="openModal('joinModal')">회원가입</a>
+        <span style="color:var(--border)">|</span>
+        <a href="#">정보찾기</a>
+      </div>
+    </div>
+  </div>
+  <div class="sb-box">
+    <div class="sb-title">방문자 통계</div>
+    <div class="stats-list">
+      <div class="stats-item"><span class="stats-label">현재 접속자</span><span class="stats-val"><span class="online" id="sideConnect">344</span> 명</span></div>
+      <div class="stats-item"><span class="stats-label">오늘 방문자</span><span class="stats-val">32,364 명</span></div>
+      <div class="stats-item"><span class="stats-label">어제 방문자</span><span class="stats-val">0 명</span></div>
+      <div class="stats-item"><span class="stats-label">최대 방문자</span><span class="stats-val">32,364 명</span></div>
+      <div class="stats-item"><span class="stats-label">전체 방문자</span><span class="stats-val"><span class="total">32,364</span> 명</span></div>
+      <div class="stats-item"><span class="stats-label">전체 게시물</span><span class="stats-val">37,318 개</span></div>
+      <div class="stats-item"><span class="stats-label">전체 댓글수</span><span class="stats-val">39,710 개</span></div>
+      <div class="stats-item"><span class="stats-label">전체 회원수</span><span class="stats-val">21,068 명</span></div>
+    </div>
+  </div>
+  <div class="sb-box">
+    <div class="sb-title">공지사항 <a class="sb-more" href="#">+ 더보기</a></div>
+    <div id="sbNoticeList"></div>
+  </div>
+  <div class="sb-box">
+    <div class="sb-title">최근 코멘트 <a class="sb-more" href="#">+ 더보기</a></div>
+    <div id="sbCommentList"></div>
+  </div>
+  <div class="sb-box">
+    <div class="sb-title">카테고리</div>
+    <div class="service-list" id="sbCatList"></div>
+  </div>
+  <div class="sb-box">
+    <div class="sb-title">서비스</div>
+    <div class="service-list">
+      <a href="#">자주하시는 질문 (FAQ)</a>
+      <a href="#">1:1 문의</a>
+      <a href="#">새글모음</a>
+      <a href="#">현재접속자</a>
+    </div>
+  </div>
+</aside>
+</div>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="#" class="bold">사이트 소개</a>
+      <a href="#">이용약관</a>
+      <a href="#">contact</a>
+      <a href="#">개인정보처리방침</a>
+      <a href="#">이메일 무단수집거부</a>
+      <a href="#">책임의 한계와 법적고지</a>
+      <a href="#">이용안내</a>
+      <a href="#">문의하기</a>
+      <a href="#">모바일버전</a>
+    </div>
+    <div class="footer-bottom">
+      <strong>모드TV</strong> All rights reserved.<br>
+      본 사이트의 모든 컨텐츠는 게임사의 공식 서비스가 아닙니다. 이용에 주의하시기 바랍니다.
+    </div>
+  </div>
+</footer>
+
+<button id="scrolltop" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal" onclick="closeModalOutside(event,'loginModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    <h2>로그인</h2>
+    <label>아이디</label><input type="text" id="mId" placeholder="아이디">
+    <label>비밀번호</label><input type="password" id="mPw" placeholder="비밀번호">
+    <label style="display:flex;align-items:center;gap:6px;margin-bottom:12px;font-size:12px;color:var(--text2);cursor:pointer;"><input type="checkbox" style="accent-color:var(--primary);margin-bottom:0;width:auto;"> 자동로그인</label>
+    <button class="modal-btn" onclick="doLogin()">로그인</button>
+    <div class="modal-links">
+      <a href="#" onclick="switchModal('loginModal','joinModal')">회원가입</a>
+      <a href="#" onclick="closeModal('loginModal')">아이디/비밀번호 찾기</a>
+    </div>
+  </div>
+</div>
+
+<!-- JOIN MODAL -->
+<div class="modal-overlay" id="joinModal" onclick="closeModalOutside(event,'joinModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('joinModal')">✕</button>
+    <h2>회원가입</h2>
+    <label>아이디</label><input type="text" placeholder="아이디 (영문, 숫자 4~16자)">
+    <label>비밀번호</label><input type="password" placeholder="비밀번호 (8자 이상)">
+    <label>비밀번호 확인</label><input type="password" placeholder="비밀번호 재입력">
+    <label>닉네임</label><input type="text" placeholder="닉네임">
+    <label>이메일</label><input type="email" placeholder="이메일">
+    <button class="modal-btn" onclick="doJoin()">가입하기</button>
+    <div class="modal-links"><a href="#" onclick="switchModal('joinModal','loginModal')">이미 계정이 있으신가요?</a></div>
+  </div>
+</div>
+
+<!-- POST DETAIL MODAL -->
+<div class="modal-overlay" id="postModal" onclick="closeModalOutside(event,'postModal')">
+  <div class="modal post-modal">
+    <button class="modal-close" onclick="closeModal('postModal')">✕</button>
+    <div class="post-modal-title" id="pm-title"></div>
+    <div class="post-modal-meta" id="pm-meta"></div>
+    <div class="post-modal-body" id="pm-body"></div>
+    <div class="comment-section" id="pm-comments"></div>
+  </div>
+</div>
+
+<script>
+'use strict';
+// ═══════════════════════════════════════════
+//  CLOUDFLARE CHALLENGE
+// ═══════════════════════════════════════════
+let cfDone = false;
+function startCfCheck() {
+  if (cfDone) return;
+  const box = document.getElementById('cfCheckbox');
+  const label = document.getElementById('cfLabel');
+  const progress = document.getElementById('cfProgress');
+  const pbar = document.getElementById('cfProgressBar');
+  const status = document.getElementById('cfStatus');
+  const wrap = document.getElementById('cfCheckWrap');
+  wrap.style.cursor = 'default';
+  box.classList.add('checking');
+  label.textContent = '확인 중...';
+  progress.style.display = 'block';
+  status.style.display = 'block';
+  const msgs = ['🔍 브라우저 환경 분석 중...','🛡️ 봇 시그니처 확인 중...','✅ JavaScript 실행 확인...','🌐 네트워크 특성 검사 중...','🔒 보안 토큰 생성 중...'];
+  let pct = 0;
+  let msgIdx = 0;
+  const interval = setInterval(() => {
+    pct += Math.random() * 8 + 3;
+    if (pct > 100) pct = 100;
+    pbar.style.width = pct + '%';
+    if (msgIdx < msgs.length && pct > msgIdx * 22) { status.textContent = msgs[msgIdx++]; }
+    if (pct >= 100) {
+      clearInterval(interval);
+      setTimeout(() => {
+        box.classList.remove('checking');
+        box.classList.add('done');
+        label.textContent = '인증되었습니다';
+        status.textContent = '✅ 사람임이 확인되었습니다. 잠시 후 사이트로 이동합니다...';
+        cfDone = true;
+        setTimeout(() => {
+          document.getElementById('cf-overlay').style.transition = 'opacity 0.5s';
+          document.getElementById('cf-overlay').style.opacity = '0';
+          setTimeout(() => { document.getElementById('cf-overlay').style.display = 'none'; }, 500);
+        }, 1200);
+      }, 300);
+    }
+  }, 80);
+}
+
+// ═══════════════════════════════════════════
+//  GAME DATA
+// ═══════════════════════════════════════════
+const GAMES = [
+  // 냥코
+  {id:1,cat:'냥코',title:'냥코 대전쟁 버그판 v15.3.0 | 상점소환 1소환쿨',date:'06.06',views:39412,likes:97,comments:97,emoji:'🐱',features:['상점 소환 쿨타임 1','통조림 무한','티켓 무한','캐릭터 레벨 MAX'],body:'냥코대전쟁 최신 버그판입니다. 상점 소환 쿨타임이 1로 고정되며, 다양한 핵 기능을 제공합니다.',ver:'v15.3.0'},
+  {id:2,cat:'냥코',title:'NEW!! 냥코대전쟁 웹에디터 완전판 - 제작자 : 펄스',date:'03.24',views:49111,likes:92,comments:92,emoji:'🐱',features:['통조림 무제한','티켓 전부','캐릭터 추가','정지 없음'],body:'냥코대전쟁 웹에디터 완전판입니다. 펄스님이 제작하셨으며 모든 기능이 포함되어 있습니다.',ver:'v최신'},
+  {id:3,cat:'냥코',title:'냥코대전쟁 에디터 완전판 (통조림, 티켓등등 전부, 정지 없음)',date:'2025.12.09',views:85157,likes:49,comments:49,emoji:'🐱',features:['통조림 무제한','티켓 전부','정지 없음','캐릭터 데이터 수정'],body:'냥코대전쟁 에디터 완전판입니다. 통조림, 티켓 등 모든 자원을 수정할 수 있습니다.',ver:'최신버전'},
+  {id:4,cat:'냥코',title:'냥코대전쟁 에디터 총 정리',date:'2025.12.08',views:291285,likes:68,comments:68,emoji:'🐱',features:['에디터 종류 총정리','사용법 안내','버전별 정리'],body:'냥코대전쟁 에디터 총 정리 게시물입니다. 모든 에디터 종류와 사용법을 안내합니다.',ver:'총정리'},
+  {id:5,cat:'냥코',title:'냥코핵) 냥코대전쟁 버그판 + 한글 v15.3.0 | 캐릭터 출전 비용 0',date:'04.28',views:206974,likes:146,comments:146,emoji:'🐱',features:['캐릭터 출전 비용 0','한글 패치','통조림 무한','캐릭터 무한 강화'],body:'냥코대전쟁 한글 버그판입니다. 캐릭터 출전 비용이 0원으로 모든 캐릭터를 자유롭게 출전시킬 수 있습니다.',ver:'v15.3.0'},
+  {id:6,cat:'냥코',title:'냥코대전쟁 한국판 버그판 v14.6.0 [BCKR_TP 모드] 제작: 테라피',date:'02.08',views:209731,likes:662,comments:662,emoji:'🐱',features:['한국판 버그판','통조림 무한','티켓 무한','모든 캐릭터 해금'],body:'테라피님이 제작한 냥코대전쟁 한국판 BCKR_TP 모드입니다. 가장 많은 댓글을 보유한 버그판입니다.',ver:'v14.6.0'},
+  {id:7,cat:'냥코',title:'[현재사용x] 냥코대전쟁 한글 에디터 (통조림, 티켓외 10개)',date:'05.19',views:497479,likes:254,comments:254,emoji:'🐱',features:['통조림','티켓 포함 10가지 기능','한글 지원'],body:'현재 사용 불가능한 구버전 에디터입니다. 참고용으로 남겨둡니다.',ver:'구버전'},
+  {id:8,cat:'냥코',title:'냥코대전쟁 백업 및 복구 (정지/밴 풀기) | 안드로이드, 아이폰, PC',date:'2025.07.30',views:54921,likes:80,comments:80,emoji:'🐱',features:['정지 풀기','밴 해제','백업/복구','안드로이드·아이폰·PC 지원'],body:'냥코대전쟁 계정 정지 및 밴을 풀 수 있는 백업/복구 방법을 안내합니다.',ver:'공략'},
+  {id:9,cat:'냥코',title:'냥코대전쟁 모바일 에디터 실행 키 발급 방법 | 안드로이드, 아이폰 공용',date:'2025.07.30',views:87298,likes:36,comments:36,emoji:'🐱',features:['실행 키 발급','안드로이드/아이폰 공용'],body:'냥코대전쟁 모바일 에디터 실행 키를 발급받는 방법을 안내합니다.',ver:'공략'},
+  // 액션
+  {id:10,cat:'액션',title:'탕탕특공대 버그판 v3.10.4 (Survivor.io MOD) | 무제한탄약|쿨다운없음|발사속도',date:'06.23',views:52100,likes:260,comments:45,emoji:'🔫',features:['무제한 탄약','쿨다운 없음','빠른 발사속도'],body:'탕탕특공대(Survivor.io) 버그판입니다. 무제한 탄약, 쿨다운 없음, 발사속도 증가 기능을 제공합니다.',ver:'v3.10.4'},
+  {id:11,cat:'액션',title:'소울나이트 버그판 v8.2.0 | 갓모드|높은피해|절대면역|무한기술',date:'05.12',views:48300,likes:291,comments:88,emoji:'⚔️',features:['갓모드','높은 피해','절대 면역','무한 기술'],body:'소울나이트 버그판입니다. 갓모드, 높은 피해량, 절대 면역, 무한 기술 기능이 포함되어 있습니다.',ver:'v8.2.0'},
+  {id:12,cat:'액션',title:'아처 어쌔신 슈팅 게임 버그판 v9.1 | 5가지 기능|모든 스킨 잠금 해제',date:'06.11',views:3731,likes:0,comments:0,emoji:'🏹',features:['모든 스킨 잠금 해제','무제한 화살','높은 데미지','광고 없음','빠른 쿨타임'],body:'아처 어쌔신 슈팅 게임 버그판입니다. 총 5가지 버그 기능이 포함되어 있습니다.',ver:'v9.1'},
+  // RPG
+  {id:13,cat:'RPG',title:'라스트 데이 온 어스 버그판 v1.49.1 (Last day on earth MOD) | 메가모드',date:'05.29',views:61200,likes:531,comments:120,emoji:'🧟',features:['메가모드','자원 무한','제작 속도 증가','아이템 무한'],body:'라스트 데이 온 어스 버그판입니다. 메가모드로 다양한 기능을 한번에 제공합니다.',ver:'v1.49.1'},
+  {id:14,cat:'RPG',title:'포레스트 위스퍼스: 방치형 TD RPG 버그판 v0.9.29 | 무적|골드무한|다이아무한',date:'06.10',views:670,likes:1,comments:1,emoji:'🌿',features:['무적 모드','골드 절대 감소 안 함','다이아몬드 절대 감소 안 함','무료 인앱 결제(광고만)'],body:'포레스트 위스퍼스 방치형 TD RPG 버그판입니다.',ver:'v0.9.29'},
+  {id:15,cat:'RPG',title:'워해머 40,000: Tacticus 버그판 v1.39.77 | 높은 데미지',date:'06.09',views:36562,likes:12,comments:12,emoji:'🔫',features:['높은 데미지'],body:'워해머 40,000: Tacticus 전략 RPG 버그판입니다.',ver:'v1.39.77'},
+  {id:16,cat:'RPG',title:'아야카시 럼블! 버그판 v7.15.1 | 일본식 모에 캐릭터 x 본격 RPG',date:'06.13',views:13876,likes:5,comments:5,emoji:'⚔️',features:['높은 공격력','무적 모드','아이템 무한'],body:'아야카시 럼블! 버그판입니다. 일본식 모에 캐릭터와 본격 RPG를 즐기세요.',ver:'v7.15.1'},
+  {id:17,cat:'RPG',title:'로드 모바일: 제국의 전쟁 버그판 v2.196 | 스테이지 자동 승리',date:'06.13',views:51154,likes:18,comments:18,emoji:'👑',features:['스테이지 자동 승리'],body:'로드 모바일 전략 게임 버그판입니다. 스테이지 자동 승리 기능을 제공합니다.',ver:'v2.196'},
+  // 디펜스
+  {id:18,cat:'디펜스',title:'타워 콘퀘스트 버그판 v23.0.48 (Tower Conquest MOD) |유닛 쿨다운 없음|보석 추가',date:'06.13',views:16101,likes:2,comments:2,emoji:'🏰',features:['유닛 쿨다운 없음','보석 추가'],body:'타워 콘퀘스트 버그판입니다. 유닛 쿨다운이 없고 보석이 추가됩니다.',ver:'v23.0.48'},
+  {id:19,cat:'디펜스',title:'브롤스타즈 버그판 v67.264 (Brawl Stars MOD) | 무제한 돈|보석',date:'04.24',views:29400,likes:114,comments:55,emoji:'🌟',features:['무제한 돈','보석 무한'],body:'브롤스타즈 버그판입니다. 무제한 돈과 보석을 제공합니다.',ver:'v67.264'},
+  // 타이쿤
+  {id:20,cat:'타이쿤',title:'고블린 우드: 타이쿤 버그판 v2.65.2 | 11가지 기능|높은 작업자 공격력',date:'06.13',views:5309,likes:10,comments:10,emoji:'🌲',features:['높은 작업자 공격력','자원 무한','광고 없음','빠른 작업 속도','잠금해제'],body:'고블린 우드 타이쿤 버그판입니다. 총 11가지 기능이 포함되어 있습니다.',ver:'v2.65.2'},
+  {id:21,cat:'타이쿤',title:'고블린 마이너: 아이들 머지 버그판 v3.18.3 | 높은 공격력, 자원 증가',date:'06.13',views:1189,likes:0,comments:0,emoji:'⛏️',features:['높은 공격력','자원 증가'],body:'고블린 마이너 방치형 게임 버그판입니다.',ver:'v3.18.3'},
+  {id:22,cat:'타이쿤',title:'쥬라기 월드: 더 게임 버그판 v1.59.22 | 무료 인앱 구매 / 럭키패처',date:'01.04',views:38200,likes:212,comments:80,emoji:'🦕',features:['무료 인앱 구매','럭키패처 연동'],body:'쥬라기 월드: 더 게임 버그판입니다. 무료 인앱 구매를 지원합니다.',ver:'v1.59.22'},
+  // 로블록스
+  {id:23,cat:'로블록스',title:'로블록스 버그판 v2.723.787 (ROBLOX MOD) | 메가모드 (모드10가지 이상)',date:'06.01',views:41200,likes:218,comments:95,emoji:'🧱',features:['메가모드 10가지 이상','속도 무한','점프 무한','투명화','플라이'],body:'로블록스 버그판입니다. 10가지 이상의 다양한 버그 기능을 제공합니다.',ver:'v2.723.787'},
+  // FPS
+  {id:24,cat:'FPS',title:'원신 PC 버그판,핵,치트 minty / shika v6.6 | 데미지|스킬쿨타임|텔레포트',date:'06.05',views:196227,likes:344,comments:200,emoji:'⚡',features:['높은 데미지','스킬 쿨타임 0','텔레포트','맵핵'],body:'원신 PC 버그판 minty/shika v6.6입니다. 데미지, 스킬쿨타임, 텔레포트 기능을 지원합니다.',ver:'v6.6'},
+  // 아케이드
+  {id:25,cat:'아케이드',title:'홀 피플 버그판 v30.1.1 (Hole People MOD) |5가지 기능|배틀 패스 활성화',date:'06.10',views:3276,likes:0,comments:0,emoji:'🕳️',features:['배틀 패스 활성화','무한 골드','광고 없음','모든 스킨','무적'],body:'홀 피플 아케이드 게임 버그판입니다.',ver:'v30.1.1'},
+  {id:26,cat:'아케이드',title:'사커 슈퍼스타 버그판 v0.3.77 (Soccer Superstar MOD) | 무제한 되감기',date:'06.09',views:15588,likes:12,comments:12,emoji:'⚽',features:['무제한 되감기'],body:'사커 슈퍼스타 축구 게임 버그판입니다.',ver:'v0.3.77'},
+  // 카이로
+  {id:27,cat:'카이로',title:'마인크래프트 모바일 버그판 v1.26.30 (Minecraft MOD) | 메가모드',date:'05.22',views:22100,likes:99,comments:44,emoji:'⛏️',features:['메가모드','무적','날기','자원 무한','크리에이티브'],body:'마인크래프트 모바일 버그판입니다. 메가모드로 다양한 기능을 즐겨보세요.',ver:'v1.26.30'},
+  // 유료
+  {id:28,cat:'유료',title:'네코 아츠메 2: 키티 컬렉터 버그판 v2.22.0 (Neko Atsume 2 mod) | 인앱 구매 무료',date:'06.13',views:139,likes:0,comments:0,emoji:'🐱',features:['인앱 구매 무료'],body:'네코 아츠메 2 키티 컬렉터 버그판입니다. 인앱 구매를 무료로 즐기실 수 있습니다.',ver:'v2.22.0'},
+  {id:29,cat:'유료',title:'크라운 익스프레스 버그판 v3.5.0 | 돈 무한|자동 승리|무한 부스터|광고없음',date:'06.13',views:3672,likes:0,comments:0,emoji:'🎮',features:['돈 무한','자동 승리','무한 부스터','광고 없음'],body:'크라운 익스프레스 탑승 퍼즐 게임 버그판입니다.',ver:'v3.5.0'},
+  // 프섭
+  {id:30,cat:'프섭',title:'돌핀 웨이브 버그판 v5.21.1 (Dolphin Wave MOD) | 강화 기능',date:'06.13',views:13985,likes:1,comments:1,emoji:'🐬',features:['높은 공격력','방어력 증가','아이템 무한'],body:'돌핀 웨이브(돌 웹) 버그판입니다. 다양한 강화 기능이 포함되어 있습니다.',ver:'v5.21.1'},
+  // 희귀
+  {id:31,cat:'희귀',title:'고딕은 마법소녀 버그판 v6.0.4 (Gothic Magical Girl MOD)',date:'06.13',views:7155,likes:0,comments:0,emoji:'🧙',features:['높은 공격력','무적','아이템 무한'],body:'고딕은 마법소녀 버그판입니다. 다양한 강화 기능을 제공합니다.',ver:'v6.0.4'},
+  // 루팅전용
+  {id:32,cat:'루팅전용',title:'포켓몬 마스터즈 EX 루팅 버그판 | 루팅 필요',date:'05.10',views:18200,likes:55,comments:30,emoji:'🎮',features:['루팅 필요','젬 무한','코인 무한','모든 캐릭터 해금'],body:'루팅이 필요한 포켓몬 마스터즈 EX 버그판입니다. 반드시 루팅 후 설치하세요.',ver:'최신버전'},
+  // 버그툴
+  {id:33,cat:'버그툴',title:'GameGuardian 핵 툴 v101.1 | 메모리 에디터 (루팅 필요)',date:'04.15',views:42500,likes:180,comments:90,emoji:'🔧',features:['메모리 직접 수정','스피드 핵','값 변조','루팅 필요'],body:'게임가디언(GameGuardian) 메모리 에디터입니다. 루팅된 기기에서 사용하세요.',ver:'v101.1'},
+  {id:34,cat:'버그툴',title:'악성앱 차단 100% 해결 방법 (PC) | 이 앱은 보이스피싱 차단',date:'2024.08.05',views:60011,likes:27,comments:27,emoji:'🛡️',features:['악성앱 차단 해결','PC 방법','100% 해결'],body:'악성앱으로 차단된 APK를 설치하는 방법을 안내합니다.',ver:'가이드'},
+  // 기타
+  {id:35,cat:'기타',title:'프로스트 워: 서바이벌 버그판 v2.59.1 | 높은 공격력|적 빙결',date:'06.10',views:2172,likes:0,comments:0,emoji:'❄️',features:['높은 공격력','적 빙결'],body:'프로스트 워 서바이벌 게임 버그판입니다.',ver:'v2.59.1'},
+];
+
+const CATS = ['전체','냥코','추천','희귀','프섭','로블록스','액션','RPG','카이로','디펜스','타이쿤','FPS','아케이드','유료','루팅전용','버그툴','기타'];
+const ROWS_PER_PAGE = 15;
+let currentCat = '전체';
+let currentPage = 1;
+let currentSort = 'date';
+let filteredGames = [];
+
+const notices = [
+  {date:'04.06',title:'[공지] 뽑기이벤트, 블로그참여 이벤트 디스코드로 지원하는 방법!',bold:true,likes:0},
+  {date:'04.06',title:'클릭 한번에 문화상품권 뽑아가자!',bold:false,likes:0},
+  {date:'04.06',title:'(문상 100% 지급) 블로그 작성하고 용돈 벌어가자!',bold:true,likes:0},
+  {date:'12.31',title:'[10만원 이벤트 종료] 블로그 작성하고 최대 10만원 문상',bold:false,likes:6},
+  {date:'05.27',title:'문상 뽑기 당첨자 (1주차)',bold:false,likes:1},
+];
+const recentComments = [
+  {nick:'김쌍',text:'언제 올라올지는 모르는거죠? ㅠ 지금현재 보석 골드 무제한은 안되는건 맞죠?',date:'06.13'},
+  {nick:'이카루스♧',text:'하앍',date:'06.13'},
+  {nick:'은빈도리',text:'앞전에도 다음날 바로 버전 찾아서 올려주시는거 보고 대단하다싶었는데',date:'06.13'},
+  {nick:'은빈도리',text:'관리자님 혹시 제노니아5 젠 무한 결크 좀 올려주세요',date:'06.13'},
+  {nick:'최고관리자',text:'영어 버전만 2.89.1 으로 업데이트 되었습니다.',date:'06.12'},
+  {nick:'최고관리자',text:'마의 메뉴 누르시고 사진 등록 하시면 됩니다.',date:'06.12'},
+  {nick:'늦은새벽',text:'항상 재밌는 게임 감사합니다!',date:'06.12'},
+  {nick:'Powehi777',text:'8.3.0으로 업데이트 부탁드리겠습니다^^',date:'06.12'},
+];
+const requests = [
+  {date:'06.13',title:'Archery Clash! 요청 드립니다',new:true,likes:0},
+  {date:'06.13',title:'명조 아직도 구할수가없나여?',new:true,likes:0},
+  {date:'06.13',title:'호드워 요청합니다',new:true,likes:0},
+  {date:'06.12',title:'viking legends',new:false,likes:0},
+  {date:'06.12',title:'총잡이 고양이 부탁드립니다',new:false,likes:1},
+  {date:'06.11',title:'Vikings: Frostborn',new:false,likes:1},
+  {date:'06.10',title:'RFS',new:false,likes:1},
+];
+const topGames = GAMES.slice().sort((a,b)=>b.likes-a.likes).slice(0,8);
+
+// ── RENDER CAT TABS ──
+function renderCatTabs() {
+  const el = document.getElementById('catTabs');
+  el.innerHTML = CATS.map(c=>`<div class="cat-tab${c===currentCat?' active':''}" onclick="filterCat('${c}')">${c}</div>`).join('');
+}
+
+// ── RENDER SIDEBAR CAT ──
+function renderSbCat() {
+  const el = document.getElementById('sbCatList');
+  el.innerHTML = CATS.filter(c=>c!=='전체').map(c=>{
+    const cnt = GAMES.filter(g=>g.cat===c).length;
+    return `<a href="#" onclick="filterCat('${c}')">${c} <span style="margin-left:auto;color:var(--text3);font-size:10px;">(${cnt})</span></a>`;
+  }).join('');
+}
+
+// ── FILTER & SORT ──
+function filterCat(cat, e) {
+  if(e){e.preventDefault();}
+  currentCat = cat;
+  currentPage = 1;
+  applyFilter();
+}
+function doSort() {
+  currentSort = document.getElementById('sortSelect').value;
+  currentPage = 1;
+  applyFilter();
+}
+function applyFilter() {
+  let data = currentCat === '전체' ? [...GAMES] : GAMES.filter(g=>g.cat===currentCat);
+  if(currentSort==='views') data.sort((a,b)=>b.views-a.views);
+  else if(currentSort==='likes') data.sort((a,b)=>b.likes-a.likes);
+  else data.sort((a,b)=>b.id-a.id);
+  filteredGames = data;
+  renderCatTabs();
+  renderBoard();
+  renderPagination();
+  document.getElementById('boardSectionTitle').textContent = currentCat==='전체'?'버그판 모음 전체':'버그판 모음 - '+currentCat;
+  document.getElementById('boardCount').textContent = `(총 ${data.length}개)`;
+}
+
+// ── RENDER BOARD TABLE ──
+function renderBoard() {
+  const tbody = document.getElementById('boardBody');
+  const start = (currentPage-1)*ROWS_PER_PAGE;
+  const page = filteredGames.slice(start, start+ROWS_PER_PAGE);
+  if(!page.length){
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:30px;color:var(--text3);">게시물이 없습니다.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = page.map((g,i)=>{
+    const globalRank = filteredGames.length - (start+i);
+    const isHot = g.views > 50000;
+    return `
+    <tr onclick="openPost(${g.id})">
+      <td class="col-num"><span class="badge badge-new" style="font-size:10px;">New</span></td>
+      <td class="col-thumb"><div class="thumb-img">${g.emoji}</div></td>
+      <td class="post-title-cell">
+        <span class="post-title-link">
+          ${g.title}
+          ${g.comments>0?`<span class="comment-count"> 댓글+${g.comments}개</span>`:''}
+        </span>
+      </td>
+      <td style="color:var(--primary-light);font-size:11px;white-space:nowrap;font-weight:600;">M 최고관리자</td>
+      <td class="col-date">${g.date}</td>
+      <td class="col-views${isHot?' high':''}">${g.views.toLocaleString()}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ── PAGINATION ──
+function setPage(p) {
+  currentPage = p;
+  renderBoard();
+  renderPagination();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderPagination() {
+  const total = Math.ceil(filteredGames.length/ROWS_PER_PAGE);
+  const el = document.getElementById('pagination');
+  if(total<=1){el.innerHTML='';return;}
+  let html = `<button class="page-btn arrow" onclick="setPage(Math.max(1,${currentPage-1}))">«</button>`;
+  const start = Math.max(1,currentPage-4);
+  const end = Math.min(total,start+9);
+  for(let i=start;i<=end;i++){
+    html+=`<button class="page-btn${i===currentPage?' active':''}" onclick="setPage(${i})">${i}</button>`;
+  }
+  html+=`<button class="page-btn arrow" onclick="setPage(Math.min(${total},${currentPage+1}))">»</button>`;
+  el.innerHTML=html;
+}
+
+// ── RENDER TOP LIST ──
+function renderTopList() {
+  const el = document.getElementById('topList');
+  el.innerHTML = topGames.map((g,i)=>`
+    <div class="post-list-item" onclick="openPost(${g.id})">
+      <div class="post-list-rank${i<3?' r'+(i+1):''}">${i+1}</div>
+      <div class="post-list-title">${g.title}</div>
+      <div class="post-list-info"><span class="post-list-like">+${g.likes}</span><span>${g.date}</span></div>
+    </div>`).join('');
+}
+
+// ── RENDER REQUESTS ──
+function renderRequests() {
+  document.getElementById('requestList').innerHTML = requests.map(r=>`
+    <div class="mini-list-item" onclick="showToast('게임 요청 게시판으로 이동합니다')">
+      ${r.new?'<div class="new-dot"></div>':'<div style="width:5px"></div>'}
+      <span class="mini-date">${r.date}</span>
+      <span class="mini-title">${r.title}</span>
+      ${r.likes>0?`<span class="mini-like">+${r.likes}</span>`:''}
+    </div>`).join('');
+}
+
+// ── RENDER SIDEBAR NOTICES ──
+function renderSbNotices() {
+  document.getElementById('sbNoticeList').innerHTML = notices.map(n=>`
+    <div class="sb-list-item">
+      <span class="sb-date">${n.date}</span>
+      <span class="sb-item-title" style="${n.bold?'font-weight:700':''}">${n.title}</span>
+      ${n.likes>0?`<span class="sb-like">+${n.likes}</span>`:''}
+    </div>`).join('');
+}
+
+// ── RENDER SIDEBAR COMMENTS ──
+function renderSbComments() {
+  document.getElementById('sbCommentList').innerHTML = recentComments.map(c=>`
+    <div class="sb-comment-item">
+      <div class="sb-c-nick">${c.nick}</div>
+      <div class="sb-c-text">${c.text}</div>
+      <div class="sb-c-date">${c.date}</div>
+    </div>`).join('');
+}
+
+// ── OPEN POST ──
+function openPost(id) {
+  const g = GAMES.find(x=>x.id===id);
+  if(!g) return;
+  document.getElementById('pm-title').textContent = g.title;
+  document.getElementById('pm-meta').innerHTML = `
+    <span>📁 ${g.cat}</span>
+    <span>✍️ <span style="color:var(--primary-light);font-weight:700;">M 최고관리자</span></span>
+    <span>📅 ${g.date}</span>
+    <span>👁 ${g.views.toLocaleString()}</span>
+    <span>💬 댓글 ${g.comments}개</span>
+    <span>📦 버전: ${g.ver}</span>`;
+  document.getElementById('pm-body').innerHTML = `
+    <p style="margin-bottom:12px;">${g.body}</p>
+    <div class="mod-feat-box">
+      <h4>🔧 버그판 기능 목록</h4>
+      <ul>${g.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+    </div>
+    <div class="dl-section">
+      <h4>📥 다운로드</h4>
+      <div class="dl-warning">
+        <strong>⚠️ 설치 전 주의사항</strong><br>
+        • 기존 게임 삭제 후 설치하세요 (데이터 백업 필수)<br>
+        • 악성앱 경고 발생 시 → 설정 &gt; 보안 &gt; 출처를 알 수 없는 앱 허용<br>
+        • PC에서 받으실 경우 XAPK Installer 또는 APK 설치 앱 이용<br>
+        • 멀티 플레이 게임은 밴 위험이 있을 수 있습니다
+      </div>
+      <button class="download-btn" onclick="startDownload(${g.id},'apk1')">⬇ APK 다운로드 (링크 1)</button>
+      <button class="download-btn alt" onclick="startDownload(${g.id},'apk2')">⬇ APK 다운로드 (링크 2)</button>
+      <div class="dl-progress-wrap" id="dlprog-${g.id}">
+        <div class="dl-progress-title" id="dlprog-title-${g.id}">준비 중...</div>
+        <div class="dl-progress-bar-outer"><div class="dl-progress-bar-inner" id="dlprog-bar-${g.id}"></div></div>
+        <div class="dl-progress-info"><span id="dlprog-pct-${g.id}">0%</span><span id="dlprog-size-${g.id}"></span></div>
+      </div>
+    </div>`;
+  document.getElementById('pm-comments').innerHTML = `
+    <h3>💬 댓글 ${g.comments}개</h3>
+    ${g.comments>0?[...Array(Math.min(3,g.comments))].map((_,i)=>`
+      <div class="comment-item">
+        <div class="comment-nick">유저${i+1}</div>
+        <div class="comment-text">${['잘 됩니다 감사합니다!','링크가 안열리는데 다시 올려주세요','최고관리자님 항상 감사합니다'][i]}</div>
+        <div class="comment-date">06.1${i+1}</div>
+      </div>`).join(''):'<p style="font-size:12px;color:var(--text3);margin-bottom:12px;">첫 댓글을 남겨보세요!</p>'}
+    <div class="comment-input-area">
+      <textarea placeholder="댓글을 입력하세요 (로그인 필요)"></textarea>
+      <button onclick="showToast('로그인 후 댓글을 작성할 수 있습니다')">등록</button>
+    </div>`;
+  openModal('postModal');
+}
+
+// ── DOWNLOAD SIMULATION ──
+function startDownload(id, slot) {
+  const wrap = document.getElementById(`dlprog-${id}`);
+  const bar = document.getElementById(`dlprog-bar-${id}`);
+  const pct = document.getElementById(`dlprog-pct-${id}`);
+  const size = document.getElementById(`dlprog-size-${id}`);
+  const title = document.getElementById(`dlprog-title-${id}`);
+  wrap.classList.add('show');
+  let progress = 0;
+  const totalMB = (Math.random()*80+20).toFixed(1);
+  title.textContent = `다운로드 준비 중... (${slot.toUpperCase()})`;
+  const iv = setInterval(()=>{
+    progress += Math.random()*4+1;
+    if(progress>100) progress=100;
+    bar.style.width = progress+'%';
+    pct.textContent = Math.floor(progress)+'%';
+    size.textContent = (totalMB*(progress/100)).toFixed(1)+' MB / '+totalMB+' MB';
+    if(progress<10) title.textContent = '서버 연결 중...';
+    else if(progress<40) title.textContent = 'APK 파일 다운로드 중...';
+    else if(progress<80) title.textContent = '다운로드 중...';
+    else if(progress<100) title.textContent = '마무리 중...';
+    if(progress>=100){
+      clearInterval(iv);
+      title.textContent = '✅ 다운로드 완료! 파일을 설치하세요.';
+      // 실제 다운로드: 더미 텍스트 파일 생성 (실제 APK 대신)
+      const blob = new Blob([`모드TV APK 다운로드 파일\n게임: ${GAMES.find(g=>g.id===id)?.title}\n버전: ${GAMES.find(g=>g.id===id)?.ver}\n\n실제 사이트에서는 이 위치에 APK 파일이 제공됩니다.`],{type:'text/plain'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `modtv_game_${id}_${slot}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('다운로드 완료! 파일을 확인하세요.');
+    }
+  },60);
+}
+
+// ── SEARCH ──
+function doSearch() {
+  const q = document.getElementById('headerSearch').value.trim();
+  if(!q){showToast('검색어를 입력하세요');return;}
+  const res = GAMES.filter(g=>g.title.includes(q)||g.cat.includes(q));
+  currentCat='전체'; currentPage=1;
+  filteredGames=res;
+  renderCatTabs();
+  renderBoard();
+  renderPagination();
+  document.getElementById('boardSectionTitle').textContent=`"${q}" 검색 결과`;
+  document.getElementById('boardCount').textContent=`(${res.length}개)`;
+  showToast(`'${q}' 검색: ${res.length}개 결과`);
+}
+function doSideSearch(){
+  const q=document.getElementById('sbSearch').value.trim();
+  if(!q){showToast('검색어를 입력하세요');return;}
+  document.getElementById('headerSearch').value=q;
+  doSearch();
+}
+
+// ── MODAL ──
+function openModal(id){document.getElementById(id).classList.add('active');document.body.style.overflow='hidden';}
+function closeModal(id){document.getElementById(id).classList.remove('active');document.body.style.overflow='';}
+function closeModalOutside(e,id){if(e.target.id===id)closeModal(id);}
+function switchModal(from,to){closeModal(from);setTimeout(()=>openModal(to),100);}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')['loginModal','joinModal','postModal'].forEach(id=>{if(document.getElementById(id).classList.contains('active'))closeModal(id);});});
+
+// ── LOGIN / JOIN ──
+function doLogin(){
+  const id=document.getElementById('sbId')?.value||document.getElementById('mId')?.value||'';
+  if(!id){showToast('아이디를 입력해주세요');return;}
+  showToast(`${id}님 환영합니다!`);
+  closeModal('loginModal');
+}
+function doJoin(){showToast('회원가입 완료! 로그인해주세요.');switchModal('joinModal','loginModal');}
+
+// ── MOBILE NAV ──
+function openMobileNav(){document.getElementById('mobileNav').classList.add('open');}
+function closeMobileNav(){document.getElementById('mobileNav').classList.remove('open');}
+
+// ── TOAST ──
+let toastT;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// ── SECTION SWITCH ──
+function showSect(name){showToast(`[${name}] 페이지로 이동합니다`);}
+
+// ── BOOKMARK ──
+function copyBookmark(e){if(e)e.preventDefault();navigator.clipboard?.writeText(location.href);showToast('URL이 복사되었습니다. 즐겨찾기에 추가해주세요!');}
+
+// ── DATE ──
+function setDate(){
+  const d=new Date();
+  const m=String(d.getMonth()+1).padStart(2,'0');
+  const day=String(d.getDate()).padStart(2,'0');
+  const days=['일','월','화','수','목','금','토'];
+  const str=`${m}월 ${day}일(${days[d.getDay()]})`;
+  document.getElementById('topdate').textContent=str;
+}
+
+// ── SCROLL TOP ──
+window.addEventListener('scroll',()=>{document.getElementById('scrolltop').classList.toggle('visible',window.scrollY>300);});
+
+// ── RANDOM CONNECT COUNT ──
+function randomConnect(){
+  const c=300+Math.floor(Math.random()*100);
+  document.getElementById('connectCount').textContent=c;
+  document.getElementById('sideConnect').textContent=c;
+}
+setInterval(randomConnect,8000);
+
+// ── INIT ──
+setDate();
+applyFilter();
+renderTopList();
+renderRequests();
+renderSbNotices();
+renderSbComments();
+renderSbCat();
+</script>
+</body>
+</html>
